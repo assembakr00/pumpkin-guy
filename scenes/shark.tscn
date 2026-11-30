@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://bawt2x11y1vpq" path="res://scenes/killzone.tscn" id="2_po4rd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
-size = Vector2(56, 15)
+size = Vector2(56, 18)
 
-[node name="shark" type="CharacterBody2D" unique_id=199543498]
+[node name="shark" type="Node2D" unique_id=199543498]
 script = ExtResource("1_script")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_rglt0")
+[node name="WallDetector" type="RayCast2D" parent="." unique_id=813358512]
+collision_mask = 1
+target_position = Vector2(32, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1974161056]
 texture = ExtResource("1_v5iaq")
@@ -19,5 +20,5 @@ texture = ExtResource("1_v5iaq")
 [node name="killzone" parent="." unique_id=1989789021 instance=ExtResource("2_po4rd")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=506806959]
-position = Vector2(-1, -2.5)
+position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_rglt0")

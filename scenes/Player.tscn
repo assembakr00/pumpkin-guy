@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j0doefvk1tu7"]
 
-[ext_resource type="Script" uid="uid://fr1i4wgyv7e2" path="res://scripts/player.gd" id="1_v6fml"]
+[ext_resource type="Script" uid="uid://cktm52j8karj8" path="res://scripts/player.gd" id="1_v6fml"]
 [ext_resource type="Texture2D" uid="uid://ddqvuhqdnol8p" path="res://assets/my art/player-idle.png" id="2_3li8b"]
 [ext_resource type="Texture2D" uid="uid://daw620pfu7dbt" path="res://assets/my art/walk.png" id="3_mdl7e"]
 [ext_resource type="Texture2D" uid="uid://dlipudph5l2gw" path="res://assets/my art/player-jump-sheet.png" id="3_qu4a1"]
@@ -144,7 +144,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsi7p"]
 size = Vector2(24, 27)
 
-[node name="player" type="CharacterBody2D" unique_id=2123484321]
+[node name="player" type="CharacterBody2D" unique_id=2123484321 groups=["player"]]
 script = ExtResource("1_v6fml")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=60712439]

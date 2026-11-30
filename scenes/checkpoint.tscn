@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://px5j1bun1a07"]
+
+[ext_resource type="Script" uid="uid://7f3w1868pfu5" path="res://scripts/checkpoint.gd" id="1_ywqth"]
+[ext_resource type="Texture2D" uid="uid://cmekcyi0d24o3" path="res://assets/my art/tileset.png" id="2_vsimk"]
+
+[node name="checkpoint" type="Node2D" unique_id=952918561]
+script = ExtResource("1_ywqth")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=384863593]
+texture = ExtResource("2_vsimk")
+region_enabled = true
+region_rect = Rect2(224, 289, 26, 63)
