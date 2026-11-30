@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bcxinv4wfaf1h"]
+
+[ext_resource type="Texture2D" uid="uid://cmekcyi0d24o3" path="res://assets/my art/tileset.png" id="1_vbhov"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
+size = Vector2(58, 15)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=1102288373]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=976057342]
+texture = ExtResource("1_vbhov")
+region_enabled = true
+region_rect = Rect2(161.27898, 363.62088, 58.422836, 16.284363)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1136468557]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_rglt0")
+one_way_collision = true

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://di8d27uwl7jkj"]
+
+[ext_resource type="Script" uid="uid://bh3q33jvq4w6i" path="res://scripts/shark.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cxshh0vbtg8j2" path="res://assets/my art/Shark.png" id="1_v5iaq"]
+[ext_resource type="PackedScene" uid="uid://bawt2x11y1vpq" path="res://scenes/killzone.tscn" id="2_po4rd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
+size = Vector2(56, 15)
+
+[node name="shark" type="CharacterBody2D" unique_id=199543498]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_rglt0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1974161056]
+texture = ExtResource("1_v5iaq")
+
+[node name="killzone" parent="." unique_id=1989789021 instance=ExtResource("2_po4rd")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=506806959]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_rglt0")
