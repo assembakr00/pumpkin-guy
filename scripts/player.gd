@@ -1,15 +1,21 @@
 extends CharacterBody2D
 
 const SPEED: float = 300.0
+const SWIM_SPEED: float = 150.0
 const JUMP_VELOCITY: float = -390.0
+const SWIM_UP_SPEED: float = 300.0
 const FALL_GRAVITY_MULTIPLIER: float = 1.5
+const SWIM_GRAVITY_MULTIPLIER: float = 0.1
 const SLEEP_TIME: float = 7.0
 const SLEEP_ANIMATION: StringName = &"sleeping"
+
+@export var map_layers: Array[TileMapLayer] = []
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var inactivity_timer: Timer
 var is_sleeping: bool = false
+var is_swimming: bool = false
 
 
 func _ready() -> void:
@@ -22,8 +28,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_swimming_state()
+
 	if not is_on_floor():
 		var gravity_multiplier := FALL_GRAVITY_MULTIPLIER if velocity.y > 0 else 1.0
+		if is_swimming:
+			gravity_multiplier *= SWIM_GRAVITY_MULTIPLIER
 		velocity += get_gravity() * gravity_multiplier * delta
 
 	var direction := Input.get_axis("move_left", "move_right")
@@ -32,14 +42,17 @@ func _physics_process(delta: float) -> void:
 		is_sleeping = false
 		inactivity_timer.start()
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if is_swimming and Input.is_action_pressed("jump"):
+		velocity.y = -SWIM_UP_SPEED
+	elif Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
+	var movement_speed := SWIM_SPEED if is_swimming else SPEED
 	if direction != 0:
-		velocity.x = direction * SPEED
+		velocity.x = direction * movement_speed
 		animated_sprite.flip_h = direction < 0
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, movement_speed)
 
 	if not is_on_floor():
 		if velocity.y < 0:
@@ -55,6 +68,21 @@ func _physics_process(delta: float) -> void:
 			_play_animation(&"idle")
 
 	move_and_slide()
+
+
+func _update_swimming_state() -> void:
+	is_swimming = false
+
+	# Any assigned layer containing a water tile puts the player in swimming mode.
+	for layer in map_layers:
+		if layer == null:
+			continue
+
+		var tile_pos := layer.local_to_map(layer.to_local(global_position))
+		var tile_data := layer.get_cell_tile_data(tile_pos)
+		if tile_data != null and tile_data.get_custom_data(&"is_water") == true:
+			is_swimming = true
+			break
 
 
 func _play_animation(animation_name: StringName) -> void:
