@@ -18,11 +18,16 @@ Right now, it is a pixel-art platformer with parkour, exploration, and plenty of
 
 Explore a spooky-but-fun world and
 lots of caves and parkour 
+and look for the checkpoints and there also speical ones :)
 
 at the future:
 Search for the missing pieces of Pumpkin Guy.
 Collect clues, items, and body parts as you go.
 Switch between different game modes as the project grows.
+
+## how and why i made it?
+
+wellll first i made it bec it looked cool and it well be a mashup like ofc it isnt near these games but i want it to be one day like shangre li frotiner or overgeared but 2d and a lot smaller ofc and how i made it honstely just a ot of work and errors but what do u know it somehow works and i learn a lot too :)
 
 ## Planned modes(i hope so)
 
