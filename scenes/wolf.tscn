@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://t0odaj6hoolj"]
+
+[ext_resource type="Script" uid="uid://bsoiken2m5sjl" path="res://scripts/wolf.gd" id="1_script"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_jrtlm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rglt0"]
+size = Vector2(16.5, 6.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pcw8b"]
+radius = 96.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrtlm"]
+size = Vector2(19.25, 8)
+
+[node name="wolf" type="CharacterBody2D" unique_id=1182542355]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=416775035]
+position = Vector2(1.9450809, 0.0762772)
+scale = Vector2(-16.858812, 6.4781213)
+texture = SubResource("PlaceholderTexture2D_jrtlm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=860283616]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_rglt0")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=2005482860]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=1148633910]
+shape = SubResource("CircleShape2D_pcw8b")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1989789021]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1913651090]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_jrtlm")
