@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = horizontal_direction * chase_speed
 	if horizontal_direction != 0.0:
-		sprite.flip_h = horizontal_direction < 0.0
+		sprite.flip_h = horizontal_direction > 0.0
 
 	move_and_slide()
 

@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 func _update_swimming_state() -> void:
 	is_swimming = false
 
-	# Any assigned layer containing a water tile puts the player in swimming mode.
+	
 	for layer in map_layers:
 		if layer == null:
 			continue
