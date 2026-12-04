@@ -10,7 +10,7 @@ size = Vector2(76.5, 44.25)
 radius = 280.02856
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jrtlm"]
-size = Vector2(97.5, 53.414063)
+size = Vector2(92.75, 49)
 
 [node name="wolf" type="CharacterBody2D" unique_id=1182542355]
 script = ExtResource("1_script")
@@ -32,4 +32,5 @@ shape = SubResource("CircleShape2D_pcw8b")
 [node name="Hitbox" type="Area2D" parent="." unique_id=1989789021]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1913651090]
+position = Vector2(-2.375, 0.5)
 shape = SubResource("RectangleShape2D_jrtlm")

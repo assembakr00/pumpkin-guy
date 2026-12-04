@@ -3,9 +3,10 @@ extends CharacterBody2D
 const SPEED: float = 300.0
 const SWIM_SPEED: float = 150.0
 const JUMP_VELOCITY: float = -390.0
-const SWIM_UP_SPEED: float = 300.0
+const SWIM_UP_SPEED: float = 220.0
+const SWIM_SURFACE_GRACE_TIME: float = 0.35
 const FALL_GRAVITY_MULTIPLIER: float = 1.5
-const SWIM_GRAVITY_MULTIPLIER: float = 0.1
+const SWIM_GRAVITY_MULTIPLIER: float = 0.05
 const SLEEP_TIME: float = 7.0
 const SLEEP_ANIMATION: StringName = &"sleeping"
 
@@ -16,6 +17,7 @@ const SLEEP_ANIMATION: StringName = &"sleeping"
 var inactivity_timer: Timer
 var is_sleeping: bool = false
 var is_swimming: bool = false
+var swim_surface_grace_time: float = 0.0
 
 
 func _ready() -> void:
@@ -28,12 +30,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var was_swimming := is_swimming
 	_update_swimming_state()
+	if is_swimming or was_swimming:
+		swim_surface_grace_time = SWIM_SURFACE_GRACE_TIME
+	else:
+		swim_surface_grace_time = maxf(swim_surface_grace_time - delta, 0.0)
+	var can_swim := is_swimming or swim_surface_grace_time > 0.0
 
 	if not is_on_floor():
 		var gravity_multiplier := FALL_GRAVITY_MULTIPLIER if velocity.y > 0 else 1.0
-		if is_swimming:
-			gravity_multiplier *= SWIM_GRAVITY_MULTIPLIER
+		if can_swim:
+			gravity_multiplier = SWIM_GRAVITY_MULTIPLIER
 		velocity += get_gravity() * gravity_multiplier * delta
 
 	var direction := Input.get_axis("move_left", "move_right")
@@ -42,12 +50,12 @@ func _physics_process(delta: float) -> void:
 		is_sleeping = false
 		inactivity_timer.start()
 
-	if is_swimming and Input.is_action_pressed("jump"):
+	if can_swim and Input.is_action_pressed("jump"):
 		velocity.y = -SWIM_UP_SPEED
 	elif Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	var movement_speed := SWIM_SPEED if is_swimming else SPEED
+	var movement_speed := SWIM_SPEED if can_swim else SPEED
 	if direction != 0:
 		velocity.x = direction * movement_speed
 		animated_sprite.flip_h = direction < 0

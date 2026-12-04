@@ -3,8 +3,16 @@
 [ext_resource type="Script" uid="uid://7f3w1868pfu5" path="res://scripts/checkpoint.gd" id="1_ywqth"]
 [ext_resource type="Texture2D" uid="uid://cmekcyi0d24o3" path="res://assets/my art/tileset.png" id="2_vsimk"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_activation"]
+size = Vector2(32, 70)
+
 [node name="checkpoint" type="Node2D" unique_id=952918561]
 script = ExtResource("1_ywqth")
+
+[node name="ActivationZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivationZone"]
+shape = SubResource("RectangleShape2D_activation")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=384863593]
 texture = ExtResource("2_vsimk")
